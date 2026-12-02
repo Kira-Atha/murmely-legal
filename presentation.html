@@ -647,20 +647,15 @@
 
         <form
           class="alpha-signup-form"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSfnB06PtPXhqPEO4mbeeTlxAt8kpgwfvKj5by_yL8qttLG8zQ/formResponse"
+          action="https://script.google.com/macros/s/AKfycbxR7UTPq2nj3HCQueexz1ncdthoI-lGaW2744XKH84xxvDVCCV3OktgjOani9A6mAJQ/exec"
           method="post"
-          target="alpha-signup-target"
           data-alpha-signup-form
-          data-alpha-signup-endpoint=""
         >
-          <input type="hidden" name="fvv" value="1">
-          <input type="hidden" name="pageHistory" value="0">
-          <input type="hidden" name="fbzx" value="-7244478181383432981">
           <label for="alpha-email">Adresse e-mail</label>
           <div class="alpha-signup-row">
             <input
               id="alpha-email"
-              name="entry.1075915098"
+              name="email"
               type="email"
               inputmode="email"
               autocomplete="email"
@@ -676,7 +671,6 @@
           </p>
           <div class="alpha-signup-status" data-alpha-signup-status role="status"></div>
         </form>
-        <iframe name="alpha-signup-target" title="Confirmation d'inscription à l'alpha" hidden></iframe>
       </div>
 
       <div class="release-list">
@@ -964,9 +958,8 @@
   <script>
     const alphaSignupForm = document.querySelector("[data-alpha-signup-form]");
     const alphaSignupStatus = alphaSignupForm.querySelector("[data-alpha-signup-status]");
-    const alphaSignupEmail = alphaSignupForm.querySelector("#alpha-email");
+    const alphaSignupEmail = alphaSignupForm.elements.email;
     const alphaSignupButton = alphaSignupForm.querySelector("button");
-    const alphaSignupEndpoint = alphaSignupForm.dataset.alphaSignupEndpoint;
 
     alphaSignupForm.addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -980,15 +973,8 @@
       alphaSignupStatus.classList.remove("is-error", "is-success");
 
       try {
-        if (!alphaSignupEndpoint) {
-          alphaSignupForm.submit();
-          alphaSignupForm.reset();
-          alphaSignupStatus.textContent = "Ta demande d'inscription a été envoyée.";
-          return;
-        }
-
-        const response = await fetch(alphaSignupEndpoint, {
-          method: "POST",
+        const response = await fetch(alphaSignupForm.action, {
+          method: alphaSignupForm.method,
           credentials: "omit",
           body: new URLSearchParams({ email: alphaSignupEmail.value }),
           signal: AbortSignal.timeout(20000)
