@@ -138,15 +138,25 @@
     }
 
     .alpha-signup-status {
-      display: none;
-      margin-top: 2px;
-      color: var(--green);
+      color: var(--muted);
       font-size: 0.92rem;
       font-weight: 800;
     }
 
-    .alpha-signup-status.is-visible {
-      display: block;
+    .alpha-signup-status:empty {
+      position: absolute;
+    }
+
+    .alpha-signup-status.is-success {
+      color: var(--green);
+    }
+
+    .alpha-signup-status.is-error {
+      color: #a92240;
+    }
+
+    .alpha-signup-form button:disabled {
+      opacity: 0.65;
     }
 
     .release-list {
@@ -631,7 +641,7 @@
           </div>
           <h3>Recevoir une invitation</h3>
           <p>
-            Ton adresse Gmail permet de t'ajouter au test fermé Google Play et de t'envoyer le lien d'accès.
+            Indique l'adresse e-mail du compte que tu utilises dans le Play Store pour recevoir ton invitation.
           </p>
         </div>
 
@@ -641,32 +651,30 @@
           method="post"
           target="alpha-signup-target"
           data-alpha-signup-form
+          data-alpha-signup-endpoint=""
         >
           <input type="hidden" name="fvv" value="1">
           <input type="hidden" name="pageHistory" value="0">
           <input type="hidden" name="fbzx" value="-7244478181383432981">
-          <label for="alpha-gmail">Adresse Gmail</label>
+          <label for="alpha-email">Adresse e-mail</label>
           <div class="alpha-signup-row">
             <input
-              id="alpha-gmail"
+              id="alpha-email"
               name="entry.1075915098"
               type="email"
               inputmode="email"
               autocomplete="email"
-              placeholder="prenom@gmail.com"
-              pattern=".+@gmail\.com"
-              title="Utilise une adresse qui se termine par @gmail.com."
+              placeholder="prenom@exemple.be"
+              maxlength="254"
               required
             >
-            <button class="button primary" type="submit">S'inscrire</button>
+            <button class="button primary" type="submit" disabled>S'inscrire</button>
           </div>
           <p class="alpha-signup-note">
             Cette adresse est utilisée uniquement pour l'accès à l'alpha fermée
             et les messages pratiques liés au test.
           </p>
-          <p class="alpha-signup-status" data-alpha-signup-status>
-            Merci, ton adresse a été envoyée.
-          </p>
+          <div class="alpha-signup-status" data-alpha-signup-status role="status"></div>
         </form>
         <iframe name="alpha-signup-target" title="Confirmation d'inscription à l'alpha" hidden></iframe>
       </div>
@@ -955,11 +963,54 @@
   </main>
   <script>
     const alphaSignupForm = document.querySelector("[data-alpha-signup-form]");
-    const alphaSignupStatus = document.querySelector("[data-alpha-signup-status]");
+    const alphaSignupStatus = alphaSignupForm.querySelector("[data-alpha-signup-status]");
+    const alphaSignupEmail = alphaSignupForm.querySelector("#alpha-email");
+    const alphaSignupButton = alphaSignupForm.querySelector("button");
+    const alphaSignupEndpoint = alphaSignupForm.dataset.alphaSignupEndpoint;
 
-    alphaSignupForm?.addEventListener("submit", () => {
-      alphaSignupStatus?.classList.add("is-visible");
-    });
+    alphaSignupForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (alphaSignupButton.disabled) {
+        return;
+      }
+
+      alphaSignupButton.disabled = true;
+      alphaSignupEmail.readOnly = true;
+      alphaSignupStatus.textContent = "";
+      alphaSignupStatus.classList.remove("is-error", "is-success");
+
+      try {
+        if (!alphaSignupEndpoint) {
+          alphaSignupForm.submit();
+          alphaSignupForm.reset();
+          alphaSignupStatus.textContent = "Ta demande d'inscription a été envoyée.";
+          return;
+        }
+
+        const response = await fetch(alphaSignupEndpoint, {
+          method: "POST",
+          credentials: "omit",
+          body: new URLSearchParams({ email: alphaSignupEmail.value }),
+          signal: AbortSignal.timeout(20000)
+        });
+
+        if (!response.ok || (await response.json()).ok !== true) {
+          throw new Error("Inscription non confirmée");
+        }
+
+        alphaSignupForm.reset();
+        alphaSignupStatus.classList.add("is-success");
+        alphaSignupStatus.textContent = "Tu es bien inscrit";
+      } catch {
+        alphaSignupStatus.classList.add("is-error");
+        alphaSignupStatus.textContent = "Impossible de confirmer ton inscription. Réessaie dans un instant.";
+      } finally {
+        alphaSignupEmail.readOnly = false;
+        alphaSignupButton.disabled = false;
+      }
+    }.bind(this));
+
+    alphaSignupButton.disabled = false;
   </script>
 </body>
 </html>
