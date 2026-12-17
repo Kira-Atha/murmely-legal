@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Murmely</title>
   <link rel="canonical" href="https://murmely.be/rules.html">
-  <meta name="description" content="Murmely est réservé aux adultes. Retrouve les règles, les signalements, les sanctions et les démarches pour contester une décision.">
+  <meta name="description" content="Comment signaler un comportement sur Murmely, quand l'équipe peut donner un avertissement, limiter les échanges ou bannir un compte, et comment contester sa décision.">
   <style>
     :root {
       color-scheme: light;
@@ -43,6 +43,7 @@
       width: min(980px, calc(100% - 32px));
       margin: 0 auto;
       padding: 44px 0 72px;
+      overflow-wrap: anywhere;
     }
 
     .hero {
@@ -223,7 +224,7 @@
       }
 
       .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       section.full {
@@ -291,12 +292,13 @@
           <li>les propos racistes, xénophobes, homophobes, transphobes, sexistes ou discriminatoires ;</li>
           <li>les contenus humiliants, dégradants ou volontairement provocateurs ;</li>
           <li>les tentatives de manipulation, de pression ou d'intimidation ;</li>
-          <li>le spam, les abus techniques ou l'utilisation détournée de l'application ;</li>
+          <li>l'envoi de contenus sexuels non sollicités, le spam et les arnaques ;</li>
+          <li>les abus techniques ou l'utilisation détournée de l'application ;</li>
           <li>tout contenu illégal ou manifestement dangereux.</li>
         </ul>
       </section>
 
-      <section>
+      <section class="full">
         <h2>Désaccords et limites</h2>
         <p>
           Tu peux ne pas être d'accord ou changer d'avis.
@@ -307,42 +309,39 @@
         </p>
       </section>
 
-      <section>
+      <section class="full" id="signalements">
         <h2>Signalements</h2>
-        <p>
-          Pour signaler un sujet phare, une demande ou une conversation, choisis un motif dans la liste.
-          Dans une conversation, joins de 1 à 10 messages. Pour une demande, l'équipe peut consulter la demande et les réponses.
-        </p>
-        <p>
-          L'aperçu montre les messages transmis, avec jusqu'à deux messages avant et après chacun.
-          La modération n'a pas d'accès général à tes conversations personnelles.
-        </p>
-        <p>
-          Les personnes qui examinent le dossier ne peuvent être ni signalantes ni signalées.
-          Si un membre de l'équipe est signalé, seul un administrateur non impliqué peut traiter le dossier.
-        </p>
-        <p>
-          « Blocages et signalements » permet de débloquer une personne et de suivre tes signalements,
-          sans afficher les notes internes ni l'identité des intervenants.
-        </p>
+        <p>Choisis « Signaler le sujet » sur un sujet phare ou « Signaler » dans une demande ou une conversation. Sélectionne ensuite un motif dans la liste.</p>
+        <h3>Que reçoit l'équipe ?</h3>
+        <p>Pour un sujet phare, l'équipe reçoit une copie du sujet, de ses questions et des réponses de l'auteur. Pour une demande, elle reçoit le sujet et les réponses des deux personnes, y compris le texte saisi dans « Autre ».</p>
+        <p>Dans une conversation, joins au moins un message (jusqu'à 10 messages). L'aperçu te montre les extraits transmis avant confirmation. Il peut inclure jusqu'à 2 messages avant et après chaque message choisi, provenant des deux participants.</p>
+        <p>L'équipe n'a pas accès à l'ensemble de tes conversations privées. Si tu signales un échange officiel, sélectionne au moins un message de l'Équipe Murmely. Les messages de l'équipe que tu choisis doivent venir du même intervenant.</p>
+        <h3>Faut-il aussi bloquer la personne ?</h3>
+        <p>Tu peux signaler sans bloquer, bloquer sans signaler ou faire les deux. Si tu coches « <strong>Bloquer aussi cette personne</strong> », vos demandes de discussion et vos conversations privées en cours sont verrouillées. Tu ne peux pas bloquer l'Équipe Murmely.</p>
+        <h3>Qui examine le signalement ?</h3>
+        <p>Seuls les modérateurs et administrateurs qui ne sont pas impliqués dans le dossier peuvent l'examiner. Si tu signales un membre de l'équipe, seuls les administrateurs non impliqués peuvent intervenir.</p>
+        <p>Pour suivre le dossier, ouvre « Blocages et signalements », puis « Mes signalements ». Tu y retrouves le motif, le statut et les dates de suivi. Les notes internes et l'identité des personnes qui traitent le dossier restent confidentielles.</p>
+        <p>Un signalement fait de bonne foi ne te sera pas reproché, même si le dossier est classé sans suite. Faire de faux signalements pour nuire à quelqu'un peut entraîner une sanction.</p>
       </section>
 
       <section class="full" id="sanctions">
         <h2>Sanctions</h2>
-        <p>L'équipe examine chaque dossier et peut échanger séparément avec la personne qui a signalé et la personne signalée. Elle tient compte de la gravité des faits et des antécédents. Aucune sanction n'est automatique.</p>
-        <p>Un signalement fait de bonne foi ne te sera pas reproché, même si le dossier est classé sans suite. Utiliser les signalements pour nuire à quelqu'un peut entraîner une sanction.</p>
-        <h3>Avertissement écrit</h3>
-        <p>Dans la conversation officielle, l'Équipe Murmely t'indique la règle enfreinte et ce que tu dois changer. Par exemple, elle peut te demander de cesser les relances après un refus. L'avertissement seul ne limite pas ton accès à l'application.</p>
-        <h3>Lecture seule temporaire</h3>
-        <p>L'équipe peut limiter tes interactions dès le premier incident si les faits le justifient. À partir de trois avertissements écrits pour des dossiers distincts au cours des 90 derniers jours, l'application propose la lecture seule à l'équipe. Un modérateur ou un administrateur doit confirmer la mesure.</p>
-        <p>La lecture seule dure <strong>30 minutes</strong> la première fois, <strong>1 heure</strong> la deuxième fois et <strong>1 h 30</strong> à partir de la troisième. Le message officiel indique le motif et l'heure de fin. La restriction se lève automatiquement.</p>
-        <p>Tu peux toujours consulter les sujets, les demandes et les conversations, signaler ou bloquer une personne et écrire à l'Équipe Murmely.</p>
-        <p>Pendant ce délai, tu ne peux pas modifier ton profil, publier un sujet phare ou y réagir, répondre à un questionnaire ou à une demande, ni envoyer de messages privés aux autres membres.</p>
-        <h3>Bannissement définitif du compte</h3>
-        <p>Seul un administrateur peut bannir ton compte. En cas de harcèlement grave ou d'incitation à la haine, par exemple, il peut le faire sans avertissement préalable. Si l'équipe confirme que tu as moins de 18 ans, ton compte est banni définitivement.</p>
-        <p>Le bannissement ferme tes sessions et bloque ton accès à Murmely. Tu peux toujours saisir tes identifiants pour consulter le motif et la date de la décision sur l'écran « Compte banni ».</p>
-        <h3>Demander un réexamen</h3>
-        <p>Pour un avertissement ou une lecture seule, utilise « Nous contacter » dans le message officiel. Pour un bannissement, choisis « Contester la décision » sur l'écran « Compte banni » et envoie le formulaire, ou écris à <a href="mailto:contact@murmely.be">contact@murmely.be</a>.</p>
+        <p>L'équipe peut échanger séparément avec chaque personne. Selon la gravité des faits et les antécédents, elle peut décider de l'une des trois sanctions ci-dessous. Aucune sanction n'est automatique.</p>
+        <h3>1. Avertissement écrit</h3>
+        <p>Tu reçois un message officiel de l'Équipe Murmely qui précise la règle enfreinte et ce que tu dois changer. Tu gardes accès à toutes les fonctionnalités.</p>
+        <p class="notice">Par exemple, une personne refuse ta demande. Dans votre conversation en cours, tu lui écris « Pourquoi as-tu refusé ? ». L'équipe peut t'avertir et te rappeler que personne n'a à justifier un refus.</p>
+        <h3>2. Lecture seule temporaire</h3>
+        <p>Tu peux lire les sujets phares, les demandes et les conversations. Tu peux aussi signaler ou bloquer quelqu'un, utiliser « Nous contacter » et répondre à l'équipe dans un échange officiel encore ouvert.</p>
+        <p>Tu ne peux plus modifier ton profil, publier un sujet phare ou y réagir, répondre à un questionnaire ou à une demande, ni envoyer de messages privés aux autres membres.</p>
+        <p>La restriction dure <strong>30 minutes</strong> la première fois, <strong>1 heure</strong> la deuxième et <strong>1 h 30</strong> à partir de la troisième. Le message officiel indique le motif et l'heure de fin. Tu retrouves automatiquement tes droits à cette heure.</p>
+        <p class="notice">Par exemple, tu continues à insulter un membre après un avertissement. Si ta première restriction commence à 14 h 10, tu peux de nouveau écrire aux autres membres à 14 h 40.</p>
+        <p>L'équipe peut imposer la lecture seule dès le premier incident si les faits le justifient. Après trois avertissements écrits dans trois dossiers distincts au cours des 90 derniers jours, l'application propose cette mesure à l'équipe. Un modérateur ou un administrateur doit la confirmer.</p>
+        <h3>3. Bannissement définitif du compte</h3>
+        <p>Seul un administrateur peut bannir ton compte. Toutes tes sessions sont fermées et tu perds définitivement l'accès à Murmely. Le bannissement s'applique aussi si l'équipe confirme que tu as moins de 18 ans.</p>
+        <p class="notice">Par exemple, menacer de frapper une personne pour la forcer à répondre ou inciter à la haine contre un groupe en raison de son origine peut entraîner un bannissement sans avertissement préalable.</p>
+        <h3>Comment contester une décision ?</h3>
+        <p>Pour un avertissement ou une lecture seule, appuie sur « Nous contacter » dans le message officiel et explique pourquoi tu demandes un réexamen.</p>
+        <p>En cas de bannissement, saisis tes identifiants pour voir le motif et la date sur l'écran « Compte banni ». Utilise « Contester la décision » pour envoyer le formulaire ou écris à <a href="mailto:contact@murmely.be">contact@murmely.be</a>.</p>
       </section>
 
       <section class="full">
