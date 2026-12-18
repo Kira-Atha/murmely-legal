@@ -120,8 +120,11 @@
       background: linear-gradient(145deg, rgba(246, 240, 255, 0.96), rgba(255, 248, 251, 0.96));
     }
 
-    .roadmap-card.safety {
+    .roadmap-card.wide {
       grid-column: 1 / -1;
+    }
+
+    .roadmap-card.safety {
       background: linear-gradient(145deg, rgba(231, 247, 237, 0.96), rgba(255, 255, 255, 0.94));
     }
 
@@ -255,7 +258,7 @@
     </div>
 
     <section class="roadmap-grid" aria-label="Roadmap Murmely">
-      <article class="roadmap-card safety">
+      <article class="roadmap-card safety wide">
         <div class="status-row">
           <span class="pill green">En place</span>
           <span class="pill">Alpha 5</span>
@@ -270,21 +273,29 @@
 
       <article class="roadmap-card focus">
         <div class="status-row">
-          <span class="pill green">En cours</span>
-          <span class="pill">Tests</span>
+          <span class="pill">Prévu</span>
         </div>
-        <h2>Écouter les retours de l'alpha</h2>
-        <p>
-          Repérer ce qui gêne dans l'usage quotidien, puis le corriger.
-        </p>
+        <h2>Prochaines améliorations</h2>
         <ul>
-          <li>Corriger les bugs signalés pendant l'alpha.</li>
-          <li>Clarifier les parcours encore confus.</li>
-          <li>Ajuster les écrans selon les difficultés rencontrées.</li>
+          <li>Replier le bandeau des sujets acceptés pour laisser plus de place aux messages.</li>
+          <li>Publier jusqu'à trois sujets phares à la fois, avec la possibilité d'en remplacer un.</li>
+          <li>Regrouper les signalements, les avertissements et les sanctions par personne pour faciliter le suivi par l'équipe de modération.</li>
+          <li>Renforcer la protection des adresses e-mail des comptes.</li>
         </ul>
       </article>
 
       <article class="roadmap-card">
+        <div class="status-row">
+          <span class="pill">Prévu</span>
+        </div>
+        <h2>Correctifs</h2>
+        <ul>
+          <li>Afficher les échanges avec l'équipe Murmely dans l'onglet « Tous » des conversations et dans le résumé de l'accueil.</li>
+          <li>Aligner le menu de signalement et de blocage sur le bouton à trois points des sujets phares.</li>
+        </ul>
+      </article>
+
+      <article class="roadmap-card wide">
         <div class="status-row">
           <span class="pill">Prévu</span>
           <span class="pill">Accès</span>
