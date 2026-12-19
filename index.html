@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://murmely.be/presentation.html">
   <title>Murmely - Application de discussion pour des conversations calmes</title>
   <meta name="description" content="Murmely est une application mobile pour discuter sans pression, par centres d'intérêt et à ton rythme. Chaque conversation commence avec un consentement mutuel.">
-  <link rel="canonical" href="https://murmely.be/presentation.html">
+  <link rel="canonical" href="https://murmely.be/">
   <meta property="og:site_name" content="Murmely">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_BE">
   <meta property="og:title" content="Murmely - Application de discussion pour des conversations calmes">
   <meta property="og:description" content="Murmely est une application mobile pour discuter sans pression, par centres d'intérêt et à ton rythme. Chaque conversation commence avec un consentement mutuel.">
-  <meta property="og:url" content="https://murmely.be/presentation.html">
+  <meta property="og:url" content="https://murmely.be/">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,9 +23,1118 @@
       "inLanguage": "fr"
     }
   </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fffdfc;
+      --surface: #f6f0ff;
+      --surface-strong: #efe7fb;
+      --ink: #21113f;
+      --muted: #6b5680;
+      --accent: #7c5ce6;
+      --accent-soft: #d9c9ff;
+      --green: #137333;
+      --line: #eadff4;
+      --white: #ffffff;
+      --shadow: 0 18px 55px rgba(52, 28, 86, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(217, 201, 255, 0.46), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(246, 221, 234, 0.58), transparent 28%),
+        radial-gradient(circle at 50% 88%, rgba(231, 247, 237, 0.58), transparent 30%),
+        var(--background);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 44px 0 72px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(52, 28, 86, 0.08);
+    }
+
+    .alpha-signup {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 22px;
+      align-items: center;
+      margin: 18px 0 28px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .alpha-signup h3 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+
+    .alpha-signup p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .alpha-signup-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .alpha-signup-form label {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .alpha-signup-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .alpha-signup input {
+      min-width: 0;
+      min-height: 46px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .alpha-signup input:focus {
+      border-color: var(--accent-soft);
+      outline: 3px solid rgba(124, 92, 230, 0.18);
+    }
+
+    .alpha-signup-note {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .alpha-signup-status {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .alpha-signup-status:empty {
+      position: absolute;
+    }
+
+    .alpha-signup-status.is-success {
+      color: var(--green);
+    }
+
+    .alpha-signup-status.is-error {
+      color: #a92240;
+    }
+
+    .alpha-signup-form button:disabled {
+      opacity: 0.65;
+    }
+
+    .release-list {
+      display: grid;
+      gap: 18px;
+      margin: 18px 0 44px;
+    }
+
+    .release-card,
+    .release-detail {
+      padding: 24px;
+    }
+
+    .release-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .release-card:hover,
+    .release-card:focus-visible {
+      border-color: var(--accent-soft);
+      outline: 3px solid rgba(124, 92, 230, 0.18);
+      outline-offset: 3px;
+    }
+
+    .release-card h3,
+    .release-detail h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .release-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .release-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .release-detail {
+      background: linear-gradient(145deg, rgba(246, 240, 255, 0.96), rgba(255, 248, 251, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 44px;
+    }
+
+    .release-detail p {
+      color: var(--muted);
+    }
+
+    .release-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .release-block {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .release-block h4 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .release-block ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .release-block li + li {
+      margin-top: 6px;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .stars {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 18px 0 32px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .stars::before,
+    .stars::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0 44px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card.soft {
+      background: var(--surface);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      background: var(--surface-strong);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 44px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .quote {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      align-content: center;
+    }
+
+    .quote p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.28rem;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .steps {
+      counter-reset: steps;
+      display: grid;
+      gap: 14px;
+      margin: 18px 0 44px;
+    }
+
+    .step {
+      counter-increment: steps;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .step::before {
+      content: counter(steps);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .closing {
+      text-align: center;
+      background: linear-gradient(145deg, #f6f0ff, #fff8fb);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 34px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .closing p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 34px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid,
+      .story,
+      .alpha-signup,
+      .release-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .alpha-signup-row {
+        grid-template-columns: 1fr;
+      }
+
+      .release-card {
+        grid-template-columns: 1fr;
+      }
+
+      .release-arrow {
+        justify-self: start;
+      }
+
+      .page {
+        width: min(100% - 22px, 1080px);
+      }
+    }
+  </style>
   <link rel="icon" type="image/png" href="assets/murmely-logo.png?v=1">
+  <link rel="stylesheet" href="assets/site-header.css?v=3">
 </head>
-<body>
-  <p><a href="https://murmely.be/presentation.html">Découvrir Murmely</a></p>
+<body class="presentation">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-current="page">
+        <img src="assets/murmely-logo.png" width="640" height="480" alt="">
+        <span>Murmely</span>
+      </a>
+      <nav class="site-primary-nav" aria-label="Navigation principale">
+        <a href="/#fonctionnement">D&#233;couvrir le principe</a>
+        <a href="/#releases">Voir les releases</a>
+        <a class="site-alpha-link" href="/#alpha">Rejoindre l'alpha</a>
+        <a href="roadmap.html">Et ensuite ?</a>
+      </nav>
+      <nav class="site-secondary-nav" aria-label="Informations et assistance">
+        <a href="rules.html">R&#232;glement</a>
+        <a href="privacy.html">Confidentialit&#233;</a>
+        <a href="account-deletion.html">Suppression de compte</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <h1>Murmely, l'app de discussion pour des <span>conversations calmes.</span></h1>
+        <p class="tagline">
+          Une application mobile pour parler de sujets qui te plaisent et échanger à ton rythme, sans pression.
+        </p>
+      </div>
+    </header>
+
+    <div class="stars" aria-hidden="true">&#10022; &#10023; &#10022;</div>
+
+    <section class="story">
+      <div class="panel">
+        <h2>Des discussions par centres d'intérêt</h2>
+        <p>
+          Un livre, un jeu ou une idée qui t'intéresse peut devenir un sujet de discussion.
+          Tu découvres ce que l'autre personne aimerait partager avant de décider si tu veux échanger.
+        </p>
+        <p>
+          Le consentement mutuel fait partie du fonctionnement de Murmely. Un court questionnaire
+          aide à clarifier vos attentes, puis la conversation s'ouvre avec votre accord à tous les deux.
+        </p>
+      </div>
+      <div class="quote">
+        <p>
+          "Tu peux être curieux, hésitant, disponible par petites doses, ou simplement avoir besoin de calme.
+          Murmely respecte ce rythme."
+        </p>
+      </div>
+    </section>
+
+    <section id="fonctionnement">
+      <div class="section-title">
+        <h2>Comment ça fonctionne ?</h2>
+        <p>
+          Un sujet, un questionnaire, puis un choix partagé.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div>
+            <h3>Créer ou découvrir un sujet phare</h3>
+            <p>
+              Propose une idée ou découvre celle de quelqu'un d'autre.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3>Dire si le sujet t'intéresse</h3>
+            <p>
+              Le sujet te parle ? Une demande de discussion est créée. Sinon, passe simplement au suivant.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3>Répondre au questionnaire</h3>
+            <p>
+              Le questionnaire permet de voir si vos intentions et vos attentes se rejoignent.
+            </p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3>Donner son accord pour discuter</h3>
+            <p>
+              Relis les réponses, puis accepte ou refuse. La conversation s'ouvre seulement si vous acceptez tous les deux.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Échanger à ton rythme</h2>
+        <p>
+          Si tu es introverti, neurodivergent ou que tu préfères simplement les échanges calmes,
+          tu peux indiquer ton énergie du moment et choisir quand tu veux discuter.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">&#9734;</div>
+          <h3>Énergie sociale</h3>
+          <p>
+            Indique ton énergie du moment : ouvert aux échanges, disponible par petites doses,
+            présence douce ou besoin de calme.
+          </p>
+        </article>
+
+        <article class="card soft">
+          <div class="icon" aria-hidden="true">&#10022;</div>
+          <h3>Signalement et blocage</h3>
+          <p>
+            Bloque une personne si nécessaire, signale un problème et retrouve le suivi de tes signalements.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">&#10023;</div>
+          <h3>Pas de pression temporelle</h3>
+          <p>
+            Réponds à ton rythme. Tu n'as pas à rester disponible en permanence.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="section-title">
+        <h2>Releases</h2>
+        <p>
+          Ce qui change, ce que tu peux tester et les limites de chaque version.
+        </p>
+      </div>
+
+      <div id="alpha" class="alpha-signup">
+        <div>
+          <div class="release-meta">
+            <span class="pill">Alpha fermée</span>
+            <span class="pill">Android</span>
+          </div>
+          <h3>Recevoir une invitation</h3>
+          <p>
+            Indique l'adresse e-mail du compte que tu utilises dans le Play Store pour recevoir ton invitation.
+          </p>
+        </div>
+
+        <form
+          class="alpha-signup-form"
+          action="https://script.google.com/macros/s/AKfycbxR7UTPq2nj3HCQueexz1ncdthoI-lGaW2744XKH84xxvDVCCV3OktgjOani9A6mAJQ/exec"
+          method="post"
+          data-alpha-signup-form
+        >
+          <label for="alpha-email">Adresse e-mail</label>
+          <div class="alpha-signup-row">
+            <input
+              id="alpha-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="prenom@exemple.be"
+              maxlength="254"
+              required
+            >
+            <button class="button primary" type="submit" disabled>S'inscrire</button>
+          </div>
+          <p class="alpha-signup-note">
+            Cette adresse est utilisée uniquement pour l'accès à l'alpha fermée
+            et les messages pratiques liés au test.
+          </p>
+          <div class="alpha-signup-status" data-alpha-signup-status role="status"></div>
+        </form>
+      </div>
+
+      <div class="release-list">
+        <a class="release-card" href="#release-alpha-5">
+          <div>
+            <div class="release-meta">
+              <span class="pill">Alpha 5</span>
+              <span class="pill">Android</span>
+              <span class="pill">Test fermé</span>
+              <time class="pill" datetime="2026-12-18">18 décembre 2026</time>
+              <span class="pill">Expérience utilisateur</span>
+            </div>
+            <h3>Alpha 5 de Murmely</h3>
+            <p>
+              Une seule conversation par personne, des choix plus clairs pour signaler ou bloquer,
+              et une app plus agréable à utiliser au quotidien.
+            </p>
+          </div>
+          <span class="release-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="release-card" href="#release-alpha-4">
+          <div>
+            <div class="release-meta">
+              <span class="pill">Alpha 4</span>
+              <span class="pill">Android</span>
+              <span class="pill">Test fermé</span>
+              <time class="pill" datetime="2026-12-15">15 décembre 2026</time>
+              <span class="pill">Expérience utilisateur</span>
+            </div>
+            <h3>Alpha 4 de Murmely</h3>
+            <p>
+              Une navigation plus compacte, des questionnaires plus faciles à remplir
+              et une connexion plus fiable au quotidien.
+            </p>
+          </div>
+          <span class="release-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="release-card" href="#release-alpha-3">
+          <div>
+            <div class="release-meta">
+              <span class="pill">Alpha 3</span>
+              <span class="pill">Android</span>
+              <span class="pill">Test fermé</span>
+              <time class="pill" datetime="2026-10-22">22 octobre 2026</time>
+              <span class="pill">Suivi et autonomie</span>
+            </div>
+            <h3>Alpha 3 de Murmely</h3>
+            <p>
+              Retrouve tes signalements et tes demandes de contact, organise tes tags,
+              ouvre une conversation en bulle et gère ton compte plus librement.
+            </p>
+          </div>
+          <span class="release-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="release-card" href="#release-alpha-2">
+          <div>
+            <div class="release-meta">
+              <span class="pill">Alpha 2</span>
+              <span class="pill">Android</span>
+              <span class="pill">Test fermé</span>
+              <time class="pill" datetime="2026-07-29">29 juillet 2026</time>
+              <span class="pill">Stabilisation</span>
+            </div>
+            <h3>Alpha 2 de Murmely</h3>
+            <p>
+              Cette version rend Murmely plus confortable au quotidien :
+              l'application tient mieux sur les petits écrans, évite de te reconnecter inutilement,
+              guide mieux les nouveaux comptes et renforce le cadre de sécurité.
+            </p>
+          </div>
+          <span class="release-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="release-card" href="#release-alpha-1">
+          <div>
+            <div class="release-meta">
+              <span class="pill">Alpha 1</span>
+              <span class="pill">Android</span>
+              <span class="pill">Test fermé</span>
+              <time class="pill" datetime="2026-06-19">19 juin 2026</time>
+              <span class="pill">Première version publiée</span>
+            </div>
+            <h3>Première alpha de Murmely</h3>
+            <p>
+              La première version testable pose le parcours complet :
+              créer son compte, préparer son profil, découvrir un sujet,
+              répondre au QCM, consentir, puis ouvrir une conversation.
+            </p>
+          </div>
+          <span class="release-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <article id="release-alpha-5" class="release-detail">
+        <div class="release-meta">
+          <span class="pill">Alpha 5</span>
+          <span class="pill">Android</span>
+          <span class="pill">Test fermé</span>
+          <time class="pill" datetime="2026-12-18">18 décembre 2026</time>
+          <span class="pill">Expérience utilisateur</span>
+        </div>
+        <h2>Alpha 5 de Murmely</h2>
+        <p>Retrouve plus facilement tes échanges et garde la main sur ce qui se passe quand une demande ou une conversation te met mal à l'aise.</p>
+
+        <div class="release-columns">
+          <section class="release-block">
+            <h3>Tous tes sujets dans une même conversation</h3>
+            <ul>
+              <li>Tu retrouves tes échanges avec une personne dans une seule conversation. Lorsqu'une nouvelle demande est acceptée des deux côtés, elle apparaît dans le fil et tu peux l'ouvrir.</li>
+              <li>La barre de navigation du bas est un peu plus haute. Les écrans, les boutons et les retours ont été revus pour rendre l'app plus agréable à utiliser au quotidien.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Tu choisis quand signaler et quand bloquer</h3>
+            <ul>
+              <li>Tu peux signaler une personne et choisir si tu souhaites aussi la bloquer. Sélectionne un motif pour aider l'équipe à comprendre le problème et à traiter en priorité les situations les plus urgentes.</li>
+              <li>Tu peux signaler ou bloquer depuis une demande de discussion, par exemple si une réponse libre dans « Autre » pose problème. L'équipe peut consulter la demande et les réponses jointes au signalement.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Un cadre plus clair</h3>
+            <ul>
+              <li>Murmely est réservé aux personnes de 18 ans et plus.</li>
+              <li>L'équipe peut envoyer un avertissement, limiter les interactions pendant un temps ou bannir un compte. En cas de bannissement, la personne voit le motif et peut demander un réexamen depuis l'app.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Des dossiers plus faciles à suivre</h3>
+            <ul>
+              <li>Les filtres de modération se replient après la sélection. Les signalements, les demandes de contact et les historiques internes sont plus lisibles.</li>
+              <li>Quand tu rouvres une demande dans « Nous contacter », tu retrouves ton message et son suivi sur une page dédiée.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <article id="release-alpha-4" class="release-detail">
+        <div class="release-meta">
+          <span class="pill">Alpha 4</span>
+          <span class="pill">Android</span>
+          <span class="pill">Test fermé</span>
+          <time class="pill" datetime="2026-12-15">15 décembre 2026</time>
+          <span class="pill">Expérience utilisateur</span>
+        </div>
+        <h2>Alpha 4 de Murmely</h2>
+
+        <div class="release-columns">
+          <section class="release-block">
+            <h3>Plus de place à l'écran</h3>
+            <ul>
+              <li>La barre du bas est plus compacte et les raccourcis en double ont été retirés de l'accueil.</li>
+              <li>La navigation et les boutons fixes en bas des formulaires s'effacent pendant la saisie.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Des questionnaires plus simples</h3>
+            <ul>
+              <li>Quand tu crées un questionnaire, le champ que tu modifies reste visible avec le clavier ouvert.</li>
+              <li>La barre de défilement reste visible et les boutons « Préc. » et « Suiv. » prennent moins de place.</li>
+              <li>Tu peux écrire jusqu'à 100 caractères dans une réponse libre.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Des listes et des filtres plus fluides</h3>
+            <ul>
+              <li>La suite des demandes et des conversations se charge quand tu approches du bas de la liste.</li>
+              <li>Les filtres se replient après leur application et le clavier se ferme quand tu lances une recherche.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Connexion et sécurité</h3>
+            <ul>
+              <li>L'option « Rester connecté » évite des reconnexions inutiles quand tu rouvres l'application.</li>
+              <li>Cette version corrige aussi un problème de sécurité dans les échanges en temps réel.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <article id="release-alpha-3" class="release-detail">
+        <div class="release-meta">
+          <span class="pill">Alpha 3</span>
+          <span class="pill">Android</span>
+          <span class="pill">Test fermé</span>
+          <time class="pill" datetime="2026-10-22">22 octobre 2026</time>
+          <span class="pill">Suivi et autonomie</span>
+        </div>
+        <h2>Alpha 3 de Murmely</h2>
+        <p>
+          Cette alpha facilite tes échanges et le suivi de tes démarches. L'équipe dispose aussi
+          de nouveaux outils pour traiter les demandes et les signalements. Le test reste fermé.
+        </p>
+
+        <div class="release-columns">
+          <section class="release-block">
+            <h3>Des conversations plus confortables</h3>
+            <ul>
+              <li>Ouvre plusieurs conversations en bulles sur Android, après autorisation des notifications et des bulles.</li>
+              <li>L'affichage bord à bord respecte les barres système et le clavier.</li>
+              <li>Les changements de police et de réseau sont mieux gérés pour éviter les crashs.</li>
+              <li>Les espaces et sauts de ligne sont mieux maîtrisés.</li>
+              <li>Une demande acceptée reste à jour quand tu reviens de la conversation.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Ton profil, dans ton ordre</h3>
+            <ul>
+              <li>Réordonne tes attentes et tes traits de personnalité, par glisser-déposer ou avec les flèches. Ton profil reprend cet ordre.</li>
+              <li>Les tags en commun restent prioritaires sur les sujets phares, dans l'ordre choisi par leur auteur.</li>
+              <li>Débloque une personne depuis la liste des comptes bloqués, sans rouvrir la conversation.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Des démarches que tu peux suivre</h3>
+            <ul>
+              <li>Retrouve ton message, le statut et les dates de suivi dans « Mes signalements ».</li>
+              <li>Choisis de 1 à 10 messages à signaler et vérifie le contexte transmis dans l'aperçu.</li>
+              <li>Relis tes demandes dans « Nous contacter ». Un administrateur peut te répondre dans un échange lié à ta demande.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Pour les modérateurs</h3>
+            <ul>
+              <li>Retrouve les signalements dans « Modération », avec recherche, filtres et vue « Mes dossiers ».</li>
+              <li>Prends un dossier en charge pour le traiter. Les autres intervenants autorisés restent en lecture seule.</li>
+              <li>Consulte les preuves jointes, leur contexte limité et l'historique des interventions, sans accès libre aux conversations privées.</li>
+              <li>Clôture le dossier avec une décision ou remets-le en attente avec un motif. Aucune sanction n'est automatique.</li>
+              <li>Les dossiers où tu es signalant ou signalé sont exclus de tes accès de modération.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Pour les administrateurs</h3>
+            <p>En plus des outils de modération :</p>
+            <ul>
+              <li>Traite les demandes « Nous contacter », avec filtres par motif et statut, dates de suivi et historique.</li>
+              <li>Contacte l'auteur d'une demande en cours sous l'identité « Équipe Murmely », sans exposer ton pseudo personnel.</li>
+              <li>Seul le responsable peut écrire et verrouiller l'échange. Clôturer la demande la fige avec sa conversation : aucune réouverture possible.</li>
+              <li>Retrouve les signalements concernant un membre de l'équipe dans une vue dédiée, réservée aux administrateurs non impliqués.</li>
+              <li>Force la remise en attente d'un dossier de modération si nécessaire, avec un motif et sans être impliqué dans le signalement.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Un cadre plus clair pour tes données</h3>
+            <ul>
+              <li>Supprime définitivement ton compte depuis Profil → Gestion du compte, après confirmation du mot de passe.</li>
+              <li>Tes interlocuteurs conservent uniquement leurs propres messages dans les conversations personnelles, en lecture seule.</li>
+              <li>Les preuves et pseudos nécessaires aux signalements restent conservés pendant le traitement, puis 180 jours après clôture.</li>
+              <li>Une demande de contact clôturée et sa conversation restent définitivement en lecture seule.</li>
+            </ul>
+            <p>
+              Les détails sont dans le <a href="rules.html">règlement</a>, la
+              <a href="privacy.html">politique de confidentialité</a> et la page
+              <a href="account-deletion.html">suppression de compte</a>.
+            </p>
+          </section>
+        </div>
+      </article>
+
+      <article id="release-alpha-2" class="release-detail">
+        <div class="release-meta">
+          <span class="pill">Alpha 2</span>
+          <span class="pill">Android</span>
+          <span class="pill">Test fermé</span>
+          <time class="pill" datetime="2026-07-29">29 juillet 2026</time>
+          <span class="pill">Stabilisation</span>
+        </div>
+        <h2>Alpha 2 de Murmely</h2>
+        <p>
+          Cette deuxième alpha rend Murmely plus agréable à tester. L'objectif est simple :
+          moins de petites frictions, des écrans plus lisibles, une connexion plus stable,
+          et un cadre plus clair pour discuter en sécurité.
+        </p>
+
+        <div class="release-columns">
+          <section class="release-block">
+            <h3>Ce qui devient plus confortable</h3>
+            <ul>
+              <li>Les écrans s'adaptent mieux aux petits téléphones, aux grands zooms et aux polices agrandies.</li>
+              <li>Le mode clair est plus agréable et plus cohérent avec l'identité visuelle de Murmely.</li>
+              <li>Les textes, cartes et boutons sont mieux espacés et plus lisibles.</li>
+              <li>Les nouveaux comptes sont mieux guidés vers le profil et le premier sujet phare.</li>
+              <li>L'application évite davantage les écrans trop denses ou difficiles à lire.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Connexion et accueil</h3>
+            <ul>
+              <li>Tu peux choisir de rester connecté plus facilement.</li>
+              <li>Si tu es déjà connecté, l'application évite de te renvoyer inutilement vers l'écran de connexion.</li>
+              <li>La connexion, la déconnexion, la création de compte et la réinitialisation de mot de passe sont plus stables.</li>
+              <li>L'accueil permet de rafraîchir plus naturellement le contenu.</li>
+              <li>Les cartes de demandes et de conversations ouvrent directement le bon écran.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Demandes et conversations</h3>
+            <ul>
+              <li>Les nouvelles demandes sont plus faciles à repérer.</li>
+              <li>Les badges indiquent mieux quand une action est attendue.</li>
+              <li>Tu peux supprimer une demande active tant qu'elle n'est pas terminée.</li>
+              <li>Les conversations permettent de répondre à un message précis et de copier un message.</li>
+              <li>Le profil de l'autre personne est consultable depuis une conversation.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Ce qui protège mieux le cadre</h3>
+            <ul>
+              <li>Le règlement Murmely est disponible directement dans l'application.</li>
+              <li>Les messages d'erreur et confirmations utilisent des fenêtres plus cohérentes avec Murmely.</li>
+              <li>La création de compte est protégée contre les abus automatisés.</li>
+              <li>L'application gère mieux les pauses imposées quand trop d'actions sont faites trop vite.</li>
+              <li>Les accès aux demandes, conversations et réponses sont davantage vérifiés avant d'être acceptés.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <article id="release-alpha-1" class="release-detail">
+        <div class="release-meta">
+          <span class="pill">Alpha 1</span>
+          <span class="pill">Android</span>
+          <span class="pill">Test fermé</span>
+          <time class="pill" datetime="2026-06-19">19 juin 2026</time>
+          <span class="pill">Première version publiée</span>
+        </div>
+        <h2>Première alpha de Murmely</h2>
+        <p>
+          Cette première release permet de tester le coeur de Murmely :
+          des échanges qui commencent par un sujet, passent par une intention claire,
+          puis ne deviennent une conversation que si les deux personnes sont d'accord.
+        </p>
+
+        <div class="release-columns">
+          <section class="release-block">
+            <h3>Ce que tu peux tester</h3>
+            <ul>
+              <li>Créer un compte et te connecter avec ton e-mail ou ton pseudo.</li>
+              <li>Compléter ton profil : pseudo, âge, bio, énergie sociale, attentes et traits de personnalité.</li>
+              <li>Créer ton sujet phare avec une image, une description et un petit QCM.</li>
+              <li>Découvrir les sujets des autres personnes et dire si un sujet t'intéresse.</li>
+              <li>Répondre au QCM, relire tes réponses et consulter l'avancement d'une demande.</li>
+              <li>Donner ou refuser ton consentement avant l'ouverture d'une conversation.</li>
+              <li>Discuter dans une conversation consentie, avec indication des nouveaux messages.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Ce qui protège le cadre</h3>
+            <ul>
+              <li>Une conversation ne s'ouvre pas sans consentement mutuel.</li>
+              <li>Tu peux passer un sujet qui ne te parle pas.</li>
+              <li>Tu peux bloquer ou signaler une personne si nécessaire.</li>
+              <li>Tu peux signaler un sujet si son contenu pose problème.</li>
+              <li>Les messages sont chiffrés en base de données.</li>
+              <li>Les pages légales, la confidentialité et les demandes de suppression sont disponibles.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Ce qui a été préparé techniquement</h3>
+            <ul>
+              <li>API déployée pour les tests fermés.</li>
+              <li>Authentification JWT et réinitialisation de mot de passe par e-mail.</li>
+              <li>Persistance PostgreSQL des profils, sujets, demandes et conversations.</li>
+              <li>SignalR pour les messages en temps réel.</li>
+              <li>Journalisation technique et identifiant de corrélation côté API.</li>
+              <li>Pipeline de build Android pour générer l'artefact de test.</li>
+            </ul>
+          </section>
+
+          <section class="release-block">
+            <h3>Limites connues</h3>
+            <ul>
+              <li>Cette version est réservée au test fermé.</li>
+              <li>Les outils d'administration et de modération restent limités.</li>
+              <li>La suppression automatique de compte n'est pas encore active : elle passe par une demande.</li>
+              <li>L'ergonomie continue d'être ajustée pour les grands zooms et les petits écrans.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <h2>Un espace pour mieux choisir ses conversations</h2>
+      <p>
+        Murmely avance en test fermé, avec une priorité : garder des échanges simples,
+        respectueux et choisis.
+      </p>
+    </section>
+
+    <footer>
+      <p>Dernière modification : 18 décembre 2026</p>
+      <p>
+        Murmely - conversations calmes, consenties et choisies.
+        · <a href="rules.html">Règlement</a>
+        · <a href="privacy.html">Confidentialité</a>
+        · <a href="account-deletion.html">Suppression de compte</a>
+      </p>
+    </footer>
+  </main>
+  <script>
+    const alphaSignupForm = document.querySelector("[data-alpha-signup-form]");
+    const alphaSignupStatus = alphaSignupForm.querySelector("[data-alpha-signup-status]");
+    const alphaSignupEmail = alphaSignupForm.elements.email;
+    const alphaSignupButton = alphaSignupForm.querySelector("button");
+
+    alphaSignupForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (alphaSignupButton.disabled) {
+        return;
+      }
+
+      alphaSignupButton.disabled = true;
+      alphaSignupEmail.readOnly = true;
+      alphaSignupStatus.textContent = "";
+      alphaSignupStatus.classList.remove("is-error", "is-success");
+
+      try {
+        const response = await fetch(alphaSignupForm.action, {
+          method: alphaSignupForm.method,
+          credentials: "omit",
+          body: new URLSearchParams({ email: alphaSignupEmail.value }),
+          signal: AbortSignal.timeout(20000)
+        });
+
+        if (!response.ok || (await response.json()).ok !== true) {
+          throw new Error("Inscription non confirmée");
+        }
+
+        alphaSignupForm.reset();
+        alphaSignupStatus.classList.add("is-success");
+        alphaSignupStatus.textContent = "Tu es bien inscrit";
+      } catch {
+        alphaSignupStatus.classList.add("is-error");
+        alphaSignupStatus.textContent = "Impossible de confirmer ton inscription. Réessaie dans un instant.";
+      } finally {
+        alphaSignupEmail.readOnly = false;
+        alphaSignupButton.disabled = false;
+      }
+    }.bind(this));
+
+    alphaSignupButton.disabled = false;
+  </script>
 </body>
 </html>
